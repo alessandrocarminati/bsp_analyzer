@@ -5,7 +5,14 @@ import (
 	"fmt"
 	"os"
 )
-var debug DebugData
+var (
+	debug DebugData
+	Build string
+	Version string
+	Hash string
+	Rev string
+	AppName string
+)
 
 func main() {
 	var (
@@ -36,7 +43,7 @@ func main() {
 	}
 
 	if bspBranch == "" || downBranch == "" || stableBranch == "" || torvaldsBranch == "" || filePath == "" {
-		fmt.Fprintf(os.Stderr, "Usage: %s --bsp <remote/branch> --downstream <remote/branch> --stable <remote/branch> --torvalds <remote/branch> --file <path>\n", os.Args[0])
+		fmt.Fprintf(os.Stderr, "%s v%s.%s (%s).%s\ntype %s --help\n", AppName, Version, Build, Hash, Rev, os.Args[0])
 		os.Exit(1)
 	}
 	switch mode {
