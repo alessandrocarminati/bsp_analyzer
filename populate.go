@@ -125,7 +125,7 @@ func (r *Repo) populateFile(bspTree, downTree, torvaldsBranch, stableBranch, fil
 }
 
 func populateFileBranch(branch, file string, index *CommitIndex) error {
-	cmd := exec.Command("git", "log", branch, "--pretty=format:%H", "--", file)
+	cmd := exec.Command("git", "log", branch, "--pretty=format:%H", "--diff-filter=AM", "--", file)
 	out, err := cmd.Output()
 	if err != nil {
 		return fmt.Errorf("populateFileBranch: failed to get file commits for %s: %w", file, err)
